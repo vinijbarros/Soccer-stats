@@ -1,0 +1,12 @@
+FROM golang:1.21-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache nodejs npm redis
+
+COPY docker-entrypoint.dev.sh /app/docker-entrypoint.dev.sh
+RUN chmod +x /app/docker-entrypoint.dev.sh
+
+EXPOSE 8080
+
+ENTRYPOINT ["/app/docker-entrypoint.dev.sh"]

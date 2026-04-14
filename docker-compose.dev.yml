@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+    environment:
+      FOOTBALL_DATA_API_TOKEN: ${FOOTBALL_DATA_API_TOKEN}
+      DEBUG: ${DEBUG:-true}
+      REDIS_ADDR: ${REDIS_ADDR:-localhost:6379}
+      STATIC_DIR: /app/frontend/dist
+    volumes:
+      - ./:/app
+      - frontend_node_modules:/app/frontend/node_modules
+
+volumes:
+  frontend_node_modules:
