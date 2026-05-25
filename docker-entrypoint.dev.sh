@@ -5,7 +5,7 @@ cd /app
 
 redis-server --daemonize yes
 
-if [ ! -d "/app/frontend/node_modules" ]; then
+if [ ! -x "/app/frontend/node_modules/.bin/vite" ]; then
   echo "[DEBUG] instalando dependencias do frontend"
   cd /app/frontend
   npm install

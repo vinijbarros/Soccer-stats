@@ -29,12 +29,16 @@ func main() {
 		log.Fatalf("football api init error: %v", err)
 	}
 	predictionHandler := handlers.NewPredictionHandler(footballService)
+	competitionHandler := handlers.NewCompetitionHandler(footballService)
 	staticDir := staticDir()
 	debug.Logf("diretorio estatico configurado: %s", staticDir)
 	staticHandler := handlers.NewStaticHandler(staticDir)
 
 	mux.HandleFunc("/health", healthHandler.GetHealth)
 	mux.HandleFunc("/prediction", predictionHandler.GetPrediction)
+	mux.HandleFunc("/competitions", competitionHandler.GetCompetitions)
+	mux.HandleFunc("/competitions/", competitionHandler.GetCompetitionCurrentMatches)
+	mux.HandleFunc("/matches/", competitionHandler.GetMatch)
 	mux.Handle("/", staticHandler)
 
 	server := &http.Server{
